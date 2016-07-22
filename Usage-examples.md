@@ -25,4 +25,4 @@ Remember to `use` the class definitions you are going to actually use.
         $me = new Affiliate('awesome.affiliate@affiliatesite.com', 'password'); // fill in with your own credentials
         $commissions = $me->getCommissions();
 
-Check out the class reference for the full list of methods.
+Check out the [class reference](https://github.com/2Parale/2Performant-php/wiki/Class-reference) for the full list of methods.
