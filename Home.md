@@ -1,7 +1,7 @@
 Welcome to the 2Performant-php wiki!
 
 Here you can find:
-* Installation instructions
+* [Installation instructions](https://github.com/2Parale/2Performant-php/wiki/Installation-instructions)
 * Authentication help
-* Usage examples
-* Class reference
+* [Usage examples](https://github.com/2Parale/2Performant-php/wiki/Usage-examples)
+* [Class reference](https://github.com/2Parale/2Performant-php/wiki/Class-reference)
