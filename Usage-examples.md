@@ -1,9 +1,5 @@
 All classes are under the `TPerformant\API` namespace, some even under nested namespaces.
 
-There are 2 main ways to use the API:
-- using structured classes and magic methods
-- using the API query service and just receiving structured data
-
 Using structured classes
 ===
 
