@@ -77,6 +77,12 @@ Accepts a commission. `$id` is the commission internal ID. `$reason` must be pro
     $commission = $advertiser->rejectCommission(4135, 'Order cancelled');
 
 
+### Advertiser::getQuicklink($url, $affiliate)
+Generates a quicklink for the specified `$affiliate` in the `Advertiser`'s own program. `$affiliate` can be a `string` unique code or an `TPerformant\API\Model\Affiliate` object.
+
+    $url = $advertiser->getQuicklink('http://mysuperstore.com/', '1da3e4456');
+
+
 TPerformant\API\HTTP\Affiliate
 ---
 Request container for affiliate methods
@@ -134,3 +140,9 @@ Gets all of the banners in programs that the requesting `Affiliate` has access t
         (new AffiliateBannerFilter)->dimensions('300x250'),
         (new AffiliateBannerSort)->actionsDesc()
     );
+
+### Affiliate::getQuicklink($url, $program)
+Generates a quicklink for the requesting `Affiliate` in the specified `$program`. The `$program` can be a `string` unique code or a `TPerformant\API\Model\Program` object.
+
+    $program = $affiliate->getProgram('superadvertiser-com');
+    $banners = $affiliate->getBanners('http://superadvertiser.com/', $program);
