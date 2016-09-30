@@ -62,9 +62,13 @@ Grants a manual commission to an affiliate. The amount is in EUR.
     $commission = $advertiser->createCommission(5245, 48.14, 'Performance bonus');
 
 ### Advertiser::editCommission($id, $reason, $newAmount, $newDescription)
-Edits a commission. `$id` is the commission internal ID. A `$reason` must be provided. The `$newAmount` is in EUR. `$newDescription` is optional
+Edits a commission. `$id` is the commission internal ID. A `$reason` must be provided. The `$newAmount` is either the amount in EUR, or an associative array (or object) with the following structure.
 
-    $commission = $advertiser->editCommission(5489, 'Customer wanted another product`, 14.33, '1 x Playstation 4 Ultimate edition');
+    $newAmount = array( 'amount' => 12.34, 'currencyCode' => 'USD' );
+
+`$newDescription` is optional
+
+    $commission = $advertiser->editCommission(5489, 'Customer wanted another product`, ['amount' => 14.33, 'currencyCode' => 'RON'], '1 x Playstation 4 Ultimate edition');
 
 ### Advertiser::acceptCommission($id, $reason)
 Accepts a commission. `$id` is the commission internal ID. `$reason` is optional.
