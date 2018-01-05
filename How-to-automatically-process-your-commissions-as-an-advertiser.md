@@ -4,7 +4,7 @@ This is a very common task that you can accomplish. There are 2 ways you can ach
 
 # Hook into your ecommerce app
 
-The most efficient way to do this is to change a commission's status as soon as an order is processed. Assuming that you already have the order ID (in a variable called `$orderId`) and its status (in a variable called `$orderStatus`), you should do something like this.
+The most efficient way to do this is to change a commission's status as soon as an order is updated. Assuming that you already have the order ID (in a variable called `$orderId`) and its status (in a variable called `$orderStatus`), you should do something like below.
 
     use TPerformant\API\HTTP\Advertiser;
     use TPerformant\API\Exception\TPException;
@@ -20,6 +20,16 @@ The most efficient way to do this is to change a commission's status as soon as 
         if($commissions) {
             foreach($commisions as $c) {
                 if($c->getStatus() == 'pending') {
+                    // Optional - be mindful of currencies here
+                    // Commission currency available in $c->getCurrency()
+                    // $orderValue must not include tax, shippind and discounts
+                    if($c->getAmount() != $orderValue * $commissionPercentage) {
+                        $c->edit('Order changed', [
+                            'amount' => $orderValue * $commissionPercentage,
+                            'currencyCode' => 'USD' // change with your own currency
+                        ], $newOrderDescription)
+                    }
+                    
                     switch($orderStatus) {
                         // These are example statuses, you have to check the values
                         // that your ecommerce app uses
@@ -58,11 +68,24 @@ If, for some reason, you can't automatically call the code above everytime an or
         $commissions = $me->getCommissions((new AdvertiserCommissionFilter)->status('pending'));
 
         foreach($commissions as $c) {
-            // You have to replace the next line with some logic from your own
+            $orderId = $c->getTransactionId();
+            // You have to replace the next lines with some logic from your own
             // ecommerce app or database in order to get the order status
-            $orderStatus = getOrderStatus($c->getTransactionId());
+            $orderStatus = getOrderStatus($orderId);
+            $orderValue = getOrderValue($orderId);
+            $newOrderDescription = implode('|', getOrderItems($orderId));
 
             try {
+                // Optional - be mindful of currencies here
+                // Commission currency available in $c->getCurrency()
+                // $orderValue must not include tax, shippind and discounts
+                if($c->getAmount() != $orderValue * $commissionPercentage) {
+                    $c->edit('Order changed', [
+                        'amount' => $orderValue * $commissionPercentage,
+                        'currencyCode' => 'USD' // change with your own currency
+                    ], $newOrderDescription)
+                }
+                
                 switch($orderStatus) {
                     // These are example statuses, you have to check the values
                     // that your ecommerce app uses
