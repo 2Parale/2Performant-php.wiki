@@ -1,5 +1,7 @@
 This is a very common task that you can accomplish. There are 2 ways you can achieve this effect.
 
+**WARNING!** You cannot update the value of a processed commission. Please make sure to update it **before** accepting/rejecting it.
+
 # Hook into your ecommerce app
 
 The most efficient way to do this is to change a commission's status as soon as an order is processed. Assuming that you already have the order ID (in a variable called `$orderId`) and its status (in a variable called `$orderStatus`), you should do something like this.
