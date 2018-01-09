@@ -64,8 +64,9 @@ If, for some reason, you can't automatically call the code above everytime an or
 
     $me = new Advertiser('affiliate.manager@example.com', 'password');
 
+    $page = 1;
     do {
-        $commissions = $me->getCommissions((new AdvertiserCommissionFilter)->status('pending'));
+        $commissions = $me->getCommissions((new AdvertiserCommissionFilter)->status('pending')->page($page++));
 
         foreach($commissions as $c) {
             $orderId = $c->getTransactionId();
