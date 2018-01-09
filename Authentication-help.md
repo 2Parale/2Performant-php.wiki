@@ -7,3 +7,5 @@ The only time you need anything else is when you want to test your implementatio
 
     \TPerformant\API\Api::init('http://sandbox-api.2performant.com');
     $affiliate = new \TPerformant\API\HTTP\Affiliate($email, $password);
+
+Lear more about [reusing authentication tokens](https://github.com/2Parale/2Performant-php/wiki/Reusing-authentication-tokens).
