@@ -27,10 +27,11 @@ if the amount of the order changed:
         if($commissions) {
             foreach($commisions as $c) {
                 if($c->getStatus() == 'pending') {
-                    // Optional - be mindful of currencies here
-                    // Commission currency available in $c->getCurrency()
-                    // $orderValue must not include tax, shipping and discounts
+                    
+                    // $orderOldAmount and $orderNewAmount must not include tax, shipping and discounts
                     if($orderOldAmount != $orderNewAmount) {
+                        // Commissions are returned in the defaul currency, EUR
+                        // Adjust proportionally with the change in the order amount, and send it in EUR as well
                         $c->edit('Order changed', [
                             'amount' => round($c->getAmount() * $orderNewAmount / $orderOldAmount, 2),
                             'currencyCode' => 'EUR'
