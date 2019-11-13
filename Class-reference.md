@@ -146,10 +146,11 @@ Gets all of the banners in programs that the requesting `Affiliate` has access t
     );
 
 ### Affiliate::getPromotions($filter)
-Gets advertiser promotions, either from programs that the requesting `Affiliate` works with, or all of them. `$filter` is an optional param.
+Gets advertiser promotions, either from programs that the requesting `Affiliate` works with, or all of them. `$filter` and `$sort` are both optional params.
 
     $promotions = $affiliate->getPromotions(
-        (new AffiliateAdvertiserPromotionFilter)->affrequestStatus('accepted')
+        (new AffiliateAdvertiserPromotionFilter)->affrequestStatus('accepted'),
+        (new AffiliateAdvertiserPromotionSort)->promotionStartDesc()
     );
 
 ### Affiliate::getQuicklink($url, $program)
