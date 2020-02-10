@@ -1,14 +1,14 @@
 # Context
 
-Creating a new `\TPerformant\API\HTTP\Affiliate` or `\TPerformant\API\HTTP\Advertiser` object using `$email` and `$password` as parameters asks the API server to create a new authentication token.
+When you instantiate a new `\TPerformant\API\HTTP\Affiliate` or `\TPerformant\API\HTTP\Advertiser` object, using the `$email` and `$password` parameters, the code asks the 2Performant API server to create a new authentication token.
 
-2Performant's API server stores a limited number of authentication tokens for each user; it destroys the oldest ones if new authentication requests are made. 
+2Performant's API server stores *a limited number of authentication tokens for each user*; therefore, it destroys the oldest ones when new authentication requests are made. 
 
-This means that there is a chance that you can get logged from your web session if you make a large number of API authentication requests at once.
+This means that, if you make a large number of API authentication requests at once, there is a chance that you can be logged out and get a `HTTP 401 Unauthorized` response.
 
 # Solution
 
-You should **authenticate once** and then do all your data handling without further authentication. This API refreshes the authentication tokens with the new ones the server provides, automatically, keeping you logged in.
+You should **authenticate once** and then do all your data handling without further authentication. This API wrapper automatically refreshes the authentication tokens with the new ones the server provides, keeping you logged in.
 
 Example: 
 
